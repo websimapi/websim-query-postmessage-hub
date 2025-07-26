@@ -34,8 +34,7 @@ class MessageHandler {
 
     isValidOrigin(origin) {
         return origin === window.location.origin || 
-               origin === 'null' || // For file:// and sandboxed iframes
-               process.env.NODE_ENV === 'development';
+               origin === 'null'; // For file:// and sandboxed iframes
     }
 
     send(target, data, origin = '*') {
