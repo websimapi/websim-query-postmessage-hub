@@ -33,8 +33,8 @@ class MessageHandler {
     }
 
     isValidOrigin(origin) {
-        return origin === window.location.origin || 
-               origin === 'null'; // For file:// and sandboxed iframes
+        // Only allow messages from the same origin or from sandboxed iframes (origin 'null')
+        return origin === window.location.origin || origin === 'null';
     }
 
     send(target, data, origin = '*') {
