@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query & PostMessage Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Query & PostMessage Hub</h1>
+            <p>Detects query params and enables iframe communication</p>
+        </header>
+
+        <section class="query-section">
+            <h2>Detected Query Parameters</h2>
+            <div id="query-display" class="query-display">
+                <p class="no-params">No query parameters detected</p>
+            </div>
+            <button id="refresh-params" class="btn">Refresh Parameters</button>
+        </section>
+
+        <section class="iframe-section">
+            <h2>iframe Communication</h2>
+            <div class="iframe-controls">
+                <button id="send-message" class="btn" disabled>Send Test Message</button>
+                <button id="create-iframe" class="btn">Create New iframe</button>
+            </div>
+            <div id="iframe-container" class="iframe-container"></div>
+        </section>
+
+        <section class="messages-section">
+            <h2>Received Messages</h2>
+            <div id="messages-log" class="messages-log">
+                <p class="no-messages">No messages received yet</p>
+            </div>
+        </section>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "query-handler": "./query-handler.js",
+            "message-handler": "./message-handler.js",
+            "iframe-manager": "./iframe-manager.js"
+        }
+    }
+    </script>
+    <script type="module" src="main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
+
